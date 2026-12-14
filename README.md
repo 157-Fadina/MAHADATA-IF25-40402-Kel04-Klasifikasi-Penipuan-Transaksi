@@ -30,9 +30,9 @@ Alur pemrosesan dirancang secara *end-to-end* dengan memanfaatkan eksekusi *lazy
 
 | Tahap | Teknologi | Berkas utama |
 |-------|-----------|--------------|
-| Ingesti | PySpark Batch Reader (`SparkSession`) | `src/ingest/ingest_data.py` |
+| Ingesti | PySpark Batch Reader (`SparkSession`) & SHA-256 | `src/ingest/ingest_data.py` |
 | Penyimpanan | Simulasi Lokal MongoDB (Prinsip CAP: CP) | `config/pipeline_config.yaml` |
-| Pemrosesan | Spark DataFrame & `VectorAssembler` | `src/processing/preprocess.py` |
+| Pemrosesan | Spark DataFrame (38 Fitur) & `VectorAssembler` | `src/processing/preprocess.py` |
 | Analitik dan ML | PySpark MLlib (`RandomForestClassifier`) | `src/modeling/train_evaluate.py` |
 | Visualisasi | Dasbor Streamlit & Simulasi *Fraud Alert Queue* | `src/dashboard/app.py` |
 
