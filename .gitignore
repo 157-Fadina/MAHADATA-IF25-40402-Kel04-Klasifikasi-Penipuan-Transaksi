@@ -1,0 +1,6 @@
+data/*
+!data/README.md
+!data/sample/
+data/sample/*
+!data/sample/creditcard_sample.csv
+!data/sample/*_sample.*
