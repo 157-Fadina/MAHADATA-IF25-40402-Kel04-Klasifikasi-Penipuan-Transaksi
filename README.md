@@ -59,8 +59,8 @@ Alur pemrosesan dirancang secara *end-to-end* dengan memanfaatkan eksekusi *lazy
 
 ```bash
 # 1. Klon repositori
-git clone https://github.com/157-fadina/mahadata-if25-40402-kel04-deteksi-fraud.git
-cd mahadata-if25-40402-kel04-deteksi-fraud
+git clone https://github.com/157-Fadina/MAHADATA-IF25-40402-Kel04-Klasifikasi-Penipuan-Transaksi   
+cd MAHADATA-IF25-40402-Kel04-Klasifikasi-Penipuan-Transaksi
 
 # 2. Siapkan lingkungan
 python -m venv .venv
