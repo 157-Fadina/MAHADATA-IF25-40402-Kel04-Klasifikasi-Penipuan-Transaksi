@@ -85,8 +85,8 @@ bash scripts/run_eval.sh
 
 | Model atau konfigurasi | Precision | Recall | F1-Score | ROC-AUC | False Positive (FP) | Waktu (detik) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Baseline Random Forest (Threshold `0,50`) | `0,4689` | `0,8469` | `0,6036` | `0,9767` | `94` | `[isi dari results/]` |
-| Improved Random Forest (Threshold `0,80`) | `0,8966` | `0,7959` | `0,8432` | `0,9767` | `9` | `[isi dari results/]` |
+| Baseline Random Forest (Threshold `0,50`) | `0,4689` | `0,8469` | `0,6036` | `0,9767` | `94` | `17.72` |
+| Improved Random Forest (Threshold `0,80`) | `0,8966` | `0,7959` | `0,8432` | `0,9767` | `9` | `37.17` |
 
 Hasil lengkap, evaluasi native PySpark, dan analisis kinerja paralel (`speedup`): lihat folder `results/` serta laporan akhir pada `docs/Tubes_Mahadata_R_Kelompok04.pdf`.
 
@@ -99,22 +99,22 @@ Hasil lengkap, evaluasi native PySpark, dan analisis kinerja paralel (`speedup`)
 ├── requirements.txt
 ├── .gitignore
 ├── config/
-│   └── pipeline_config.yaml   # konfigurasi jalur relatif dan parameter (tanpa kredensial)
+│   └── pipeline_config.yaml   
 ├── data/
-│   ├── README.md              # asal, lisensi, dan skema data
-│   └── sample/                # contoh kecil untuk uji cepat
+│   ├── README.md            
+│   └── sample/                
 ├── src/
-│   ├── ingest/                # ingesti batch & simulasi penyimpanan CP
-│   ├── processing/            # rekayasa fitur domain & stratified split
-│   ├── modeling/              # pelatihan Random Forest & kalibrasi threshold
-│   ├── evaluation/            # evaluasi multikelas PySpark & benchmark paralel
-│   ├── dashboard/             # antarmuka dasbor interaktif Streamlit
-│   └── utils.py               # utilitas konfigurasi dan SparkSession
-├── notebooks/                 # eksplorasi (keluaran sel sudah dibersihkan)
-├── scripts/                   # skrip menjalankan ulang
-├── tests/                     # uji sederhana
-├── results/                   # tabel dan gambar hasil
-└── docs/                      # laporan, slide, diagram
+│   ├── ingest/                
+│   ├── processing/            
+│   ├── modeling/              
+│   ├── evaluation/            
+│   ├── dashboard/             
+│   └── utils.py               
+├── notebooks/                 
+├── scripts/                   
+├── tests/                     
+├── results/                   
+└── docs/                      
 ```
 
 ## 9. Etika, Keamanan, dan Lisensi
