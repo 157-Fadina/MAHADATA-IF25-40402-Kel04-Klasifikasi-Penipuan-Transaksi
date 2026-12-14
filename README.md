@@ -36,7 +36,7 @@ Alur pemrosesan dirancang secara *end-to-end* dengan memanfaatkan eksekusi *lazy
 | Analitik dan ML | PySpark MLlib (`RandomForestClassifier`) | `src/modeling/train_evaluate.py` |
 | Visualisasi | Dasbor Streamlit & Simulasi *Fraud Alert Queue* | `src/dashboard/app.py` |
 
-**Tautan Dashboard Streamlit:** [Buka Dashboard Deteksi Fraud Kartu Kredit – Kelompok 04](https://repo-kelompok04-mahadata-vycnapa2hgse3tdpqpvyfx.streamlit.app/) *(catatan: dasbor menampilkan hasil evaluasi prediksi pada data uji yang diekspor dari pipeline, bukan aliran transaksi bank secara real-time).*
+**Tautan Dashboard Streamlit:** [Buka Dashboard Deteksi Fraud Kartu Kredit – Kelompok 04](https://mahadata-if25-40402-kel04-klasifikasi-penipuan-transaksi.streamlit.app/) *(catatan: dasbor menampilkan hasil evaluasi prediksi pada data uji yang diekspor dari pipeline, bukan aliran transaksi bank secara real-time).*
 
 ## 4. Data
 
