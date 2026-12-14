@@ -1,0 +1,38 @@
+project:
+  name: "Deteksi Penipuan Transaksi Kartu Kredit - Kelompok 04"
+  random_seed: 42
+
+paths:
+  raw_data: "data/raw/creditcard.csv"
+  sample_data: "data/sample/creditcard_sample.csv"
+  mongodb_sim_dir: "data/mongodb_sim"
+  quarantine_dir: "data/quarantine"
+  processed_dir: "data/processed"
+  models_dir: "models"
+  results_dir: "results"
+
+mongodb_sim:
+  db_name: "fraud_db"
+  collection_name: "transactions"
+  nodes:
+    - "node_primary"
+    - "node_secondary_1"
+    - "node_secondary_2"
+  source_tag: "kaggle:mlg-ulb/creditcardfraud"
+
+spark:
+  app_name: "Mahadata-Kel04-FraudDetection"
+  master: "local[*]"
+  driver_memory: "4g"
+  shuffle_partitions: "8"
+
+model:
+  train_ratio: 0.8
+  n_folds: 5
+  baseline_rf:
+    numTrees: 20
+    maxDepth: 5
+    maxBins: 32
+  weight_scale_candidates: [0.10, 0.20, 0.35, 0.50, 1.00]
+  default_threshold: 0.50
+  fallback_calibrated_threshold: 0.80
