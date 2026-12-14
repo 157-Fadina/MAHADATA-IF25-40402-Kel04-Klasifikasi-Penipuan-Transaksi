@@ -43,9 +43,9 @@ st.html(
       .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {{
         background: #F5F7FC !important; color: {INK} !important;
       }}
-      header[data-testid="stHeader"] {{ background: #F5F7FC !important; }}
+      header[data-testid="stHeader"] {{ background: transparent !important; }}
       [data-testid="stToolbar"] {{ background: transparent !important; }}
-      .block-container {{ padding-top: 1.35rem; padding-bottom: 2.5rem; max-width: 1500px; }}
+      .block-container {{ padding-top: 2.75rem; padding-bottom: 2.5rem; max-width: 1500px; }}
 
       [data-testid="stSidebar"] {{
         background: #EDF1FA !important;
@@ -53,10 +53,10 @@ st.html(
         color: {INK} !important;
       }}
       [data-testid="stSidebar"] * {{ color: {INK} !important; }}
-      [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{ color: {MUTED} !important; }}
+      [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
       [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{ color: {MUTED} !important; }}
 
-      /* Teks utama dan label widget. */
+      /* Teks utama dan label widget */
       [data-testid="stAppViewContainer"] p,
       [data-testid="stAppViewContainer"] label,
       [data-testid="stAppViewContainer"] li,
@@ -67,9 +67,38 @@ st.html(
       [data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label {{ color: {INK} !important; }}
       [data-testid="stSelectbox"] label, [data-testid="stSlider"] label,
       [data-testid="stCheckbox"] label, [data-testid="stMultiSelect"] label {{ color: {INK} !important; }}
-      div[data-baseweb="select"] *, div[data-baseweb="popover"] * {{ color: {INK} !important; }}
 
-      /* Kartu KPI. */
+      /* Kotak selectbox, multiselect, dan menu dropdown */
+      div[data-baseweb="select"] > div {{
+        background-color: #FFFFFF !important;
+        border-color: #C9D4E8 !important;
+        color: {INK} !important;
+      }}
+      div[data-baseweb="select"] *,
+      div[data-baseweb="popover"] *,
+      ul[role="listbox"] li {{
+        color: {INK} !important;
+      }}
+      div[data-baseweb="popover"] > div,
+      ul[role="listbox"] {{
+        background-color: #FFFFFF !important;
+      }}
+      span[data-baseweb="tag"] {{
+        background-color: {PALE_BLUE} !important;
+        color: {NAVY} !important;
+      }}
+
+      /* Kotak alert st.info */
+      [data-testid="stAlert"] {{
+        background-color: {PALE_BLUE} !important;
+        border: 1px solid #C5D4F0 !important;
+        border-radius: 10px !important;
+      }}
+      [data-testid="stAlert"] * {{
+        color: {INK} !important;
+      }}
+
+      /* Kartu KPI */
       [data-testid="stMetric"] {{
         background: #FFFFFF !important; border: 1px solid #E0E6F1;
         border-radius: 12px; padding: 14px 16px;
@@ -88,8 +117,21 @@ st.html(
       .status-ok {{ color: {GREEN} !important; font-weight: 700; }}
       .status-warn {{ color: {RED} !important; font-weight: 700; }}
       .small-note {{ color: {MUTED} !important; font-size: .82rem; }}
-      div[data-testid="stDataFrame"] {{ border: 1px solid #E0E6F1; border-radius: 10px; }}
-      div.stDownloadButton > button {{ border-radius: 8px; border: 1px solid #C9D4E8; }}
+      div[data-testid="stDataFrame"] {{
+        background: #FFFFFF !important;
+        border: 1px solid #E0E6F1;
+        border-radius: 10px;
+      }}
+      div.stDownloadButton > button {{
+        background-color: #FFFFFF !important;
+        color: {NAVY} !important;
+        border-radius: 8px;
+        border: 1px solid #C9D4E8 !important;
+      }}
+      div.stDownloadButton > button:hover {{
+        background-color: {PALE_BLUE} !important;
+        border-color: {BLUE} !important;
+      }}
       hr {{ border-color: #DEE5F0 !important; }}
     </style>
     """
@@ -98,13 +140,60 @@ st.html(
 # ------------------------------------------------------------
 # Lokasi data untuk deployment GitHub / Streamlit Community Cloud
 # ------------------------------------------------------------
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
+RESULTS_DIR = ROOT_DIR / "results"
 DATA_DIR = ROOT_DIR / "data"
-DATA_BUNDLE_FILE = DATA_DIR / "dashboard_data.zip"
-PREDICTION_CSV = DATA_DIR / "prediksi_dashboard.csv"
-PREDICTION_GZ = DATA_DIR / "prediksi_dashboard.csv.gz"
-FEATURE_FILE = DATA_DIR / "feature_importance_improved.csv"
-METADATA_FILE = DATA_DIR / "model_metadata_improved.json"
+SAMPLE_DIR = DATA_DIR / "sample"
+RAW_DIR = DATA_DIR / "raw"
+
+
+def _pick_existing(candidates: list[Path], default: Path) -> Path:
+    for path in candidates:
+        if path.exists():
+            return path
+    return default
+
+
+DATA_BUNDLE_FILE = _pick_existing(
+    [
+        DATA_DIR / "dashboard_data.zip",
+        RAW_DIR / "dashboard_data.zip",
+        SAMPLE_DIR / "dashboard_data_sample.zip",
+    ],
+    DATA_DIR / "dashboard_data.zip",
+)
+PREDICTION_CSV = _pick_existing(
+    [
+        RESULTS_DIR / "prediksi_dashboard.csv",
+        DATA_DIR / "prediksi_dashboard.csv",
+        SAMPLE_DIR / "prediksi_dashboard_sample.csv",
+    ],
+    RESULTS_DIR / "prediksi_dashboard.csv",
+)
+PREDICTION_GZ = _pick_existing(
+    [
+        RESULTS_DIR / "prediksi_dashboard.csv.gz",
+        DATA_DIR / "prediksi_dashboard.csv.gz",
+        SAMPLE_DIR / "prediksi_dashboard_sample.csv.gz",
+    ],
+    RESULTS_DIR / "prediksi_dashboard.csv.gz",
+)
+FEATURE_FILE = _pick_existing(
+    [
+        RESULTS_DIR / "feature_importance_improved.csv",
+        DATA_DIR / "feature_importance_improved.csv",
+        SAMPLE_DIR / "feature_importance_sample.csv",
+    ],
+    RESULTS_DIR / "feature_importance_improved.csv",
+)
+METADATA_FILE = _pick_existing(
+    [
+        RESULTS_DIR / "model_metadata_improved.json",
+        DATA_DIR / "model_metadata_improved.json",
+        SAMPLE_DIR / "model_metadata_sample.json",
+    ],
+    RESULTS_DIR / "model_metadata_improved.json",
+)
 
 
 def _file_signature(path: Path):
@@ -137,7 +226,7 @@ def load_dashboard_files(bundle_path: str, bundle_sig, pred_csv_path: str,
                 metadata_name = by_basename.get("model_metadata_improved.json")
                 if pred_name is None or feature_name is None:
                     raise FileNotFoundError(
-                        "dashboard_data.zip harus berisi prediksi_dashboard.csv.gz (atau .csv) "
+                        "Arsip zip harus berisi prediksi_dashboard.csv.gz (atau .csv) "
                         "dan feature_importance_improved.csv."
                     )
                 df = _csv_from_bytes(archive.read(pred_name), pred_name)
@@ -145,7 +234,7 @@ def load_dashboard_files(bundle_path: str, bundle_sig, pred_csv_path: str,
                 metadata = json.loads(archive.read(metadata_name).decode("utf-8")) if metadata_name else {}
                 return df, fi, metadata
         except (BadZipFile, KeyError, OSError, json.JSONDecodeError) as exc:
-            raise RuntimeError(f"Tidak dapat membaca data/dashboard_data.zip: {exc}") from exc
+            raise RuntimeError(f"Tidak dapat membaca arsip zip dashboard: {exc}") from exc
 
     pred_gz = Path(pred_gz_path)
     pred_csv = Path(pred_csv_path)
@@ -157,11 +246,11 @@ def load_dashboard_files(bundle_path: str, bundle_sig, pred_csv_path: str,
         df = pd.read_csv(pred_csv, low_memory=False)
     else:
         raise FileNotFoundError(
-            "Data prediksi tidak ditemukan. Tambahkan data/dashboard_data.zip atau "
-            "data/prediksi_dashboard.csv.gz."
+            "Data prediksi tidak ditemukan di results/, data/, maupun data/sample/. "
+            "Jalankan 'bash scripts/run_pipeline.sh' terlebih dahulu."
         )
     if not feature.exists():
-        raise FileNotFoundError("feature_importance_improved.csv tidak ditemukan di folder data/.")
+        raise FileNotFoundError("File feature importance tidak ditemukan di results/, data/, maupun data/sample/.")
     fi = pd.read_csv(feature, low_memory=False)
     metadata = json.loads(metadata_file.read_text(encoding="utf-8")) if metadata_file.exists() else {}
     return df, fi, metadata
@@ -178,11 +267,11 @@ try:
 except Exception as exc:
     st.error("Berkas data dashboard belum lengkap atau tidak dapat dibaca.")
     st.markdown(
-        "Unggah **data/dashboard_data.zip** (disarankan), atau letakkan file prediksi, "
-        "feature importance, dan metadata pada folder **data/**. "
-        "Ikuti petunjuk pada README repositori."
+        "Jalankan **`bash scripts/run_pipeline.sh`** terlebih dahulu untuk menghasilkan "
+        "berkas prediksi, *feature importance*, dan metadata model di folder **`results/`**, "
+        "atau letakkan berkas sampel pada **`data/sample/`**."
     )
-    st.code(str(DATA_BUNDLE_FILE), language="text")
+    st.code(str(RESULTS_DIR), language="text")
     st.exception(exc)
     st.stop()
 
@@ -240,9 +329,14 @@ st.html(
     </div>
     """
 )
-st.info(
-    "Dashboard demonstrasi Kelompok 04. Data yang ditampilkan merupakan hasil prediksi pada "
-    "data uji, bukan aliran transaksi bank secara real-time. Label aktual digunakan untuk evaluasi."
+st.html(
+    f"""
+    <div style="background:{PALE_BLUE}; border:1px solid #C5D4F0; border-left:4px solid {BLUE};
+                color:{INK}; padding:14px 18px; border-radius:10px; margin-bottom:14px; font-size:.92rem;">
+      Dashboard demonstrasi Kelompok 04. Data yang ditampilkan merupakan hasil prediksi pada
+      data uji, bukan aliran transaksi bank secara real-time. Label aktual digunakan untuk evaluasi.
+    </div>
+    """
 )
 
 with st.sidebar:

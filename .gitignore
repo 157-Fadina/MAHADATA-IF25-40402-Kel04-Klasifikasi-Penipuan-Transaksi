@@ -4,3 +4,4 @@ data/*
 data/sample/*
 !data/sample/creditcard_sample.csv
 !data/sample/*_sample.*
+.venv/.venv/
