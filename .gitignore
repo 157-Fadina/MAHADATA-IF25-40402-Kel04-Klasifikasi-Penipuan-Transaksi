@@ -1,5 +1,6 @@
 data/*
 !data/README.md
+!data/dashboard_data.zip
 !data/sample/
 data/sample/*
 !data/sample/creditcard_sample.csv
